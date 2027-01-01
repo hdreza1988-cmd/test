@@ -137,3 +137,24 @@ func _build_collisions(parsed: Dictionary) -> void:
 		cs.position = Vector2(float(b["x"]), float(b["y"]))
 		cs.rotation = float(b.get("angle", 0.0))
 		body.add_child(cs)
+		
+		
+	# Build shore, bridge rail and world boundary collisions
+	var boundaries: Dictionary = parsed.get("boundaries", {})
+	for wall in boundaries.get("walls", []):
+		var cs := CollisionShape2D.new()
+		var shape := RectangleShape2D.new()
+
+		shape.size = Vector2(
+			max(2.0, float(wall.get("w", 2.0))),
+			max(2.0, float(wall.get("h", 2.0)))
+		)
+
+		cs.shape = shape
+		cs.position = Vector2(
+			float(wall.get("x", 0.0)),
+			float(wall.get("y", 0.0))
+		)
+		cs.rotation = float(wall.get("angle", 0.0))
+
+		body.add_child(cs)
