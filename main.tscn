@@ -9,6 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://5nf8b1ja4ruu" path="res://assets/player/32dir/sheets/celestial_hit_32dir_128px.png" id="7_dg77c"]
 [ext_resource type="Texture2D" uid="uid://boalqul8vgd0" path="res://assets/player/32dir/sheets/celestial_death_32dir_128px.png" id="8_ycdy4"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kek77"]
+radius = 18.0
+height = 48.0
+
 [node name="Node2D" type="Node2D" unique_id=1629951758]
 
 [node name="WorldMap" type="Node2D" parent="." unique_id=1085724607 node_paths=PackedStringArray("target_camera")]
@@ -30,3 +34,7 @@ tex_death = ExtResource("8_ycdy4")
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=779592355]
 
 [node name="GameCamera" type="Camera2D" parent="Player" unique_id=1861958341]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1999001945]
+position = Vector2(0, 20)
+shape = SubResource("CapsuleShape2D_kek77")
