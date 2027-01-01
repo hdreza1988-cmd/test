@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://db3x6hhv5s5yi"]
+
+[ext_resource type="Script" uid="uid://c0ipteh4omart" path="res://assets/maps/m-1/godot_arena_map_1.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://beo4p34xmy4qv" path="res://assets/player/32dir/godot_player_32dir.gd" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://rqwtcmqc1obj" path="res://assets/player/32dir/sheets/celestial_idle_32dir_128px.png" id="3_5vw27"]
+[ext_resource type="Texture2D" uid="uid://dd1tnjlql3hj2" path="res://assets/player/32dir/sheets/celestial_walk_32dir_128px.png" id="4_kek77"]
+[ext_resource type="Texture2D" uid="uid://dsgjs4l7mc305" path="res://assets/player/32dir/sheets/celestial_shoot_32dir_128px.png" id="5_4c57u"]
+[ext_resource type="Texture2D" uid="uid://cgbpyxu6en6fe" path="res://assets/player/32dir/sheets/celestial_reload_32dir_128px.png" id="6_efxa6"]
+[ext_resource type="Texture2D" uid="uid://5nf8b1ja4ruu" path="res://assets/player/32dir/sheets/celestial_hit_32dir_128px.png" id="7_dg77c"]
+[ext_resource type="Texture2D" uid="uid://boalqul8vgd0" path="res://assets/player/32dir/sheets/celestial_death_32dir_128px.png" id="8_ycdy4"]
+
+[node name="Node2D" type="Node2D" unique_id=1629951758]
+
+[node name="WorldMap" type="Node2D" parent="." unique_id=1085724607 node_paths=PackedStringArray("target_camera")]
+script = ExtResource("1_ig7tw")
+map_folder = "res://assets/maps/m-1"
+map_data_path = "res://assets/maps/m-1/arena_map_1_tiled_1024_9000x6000_data.json"
+target_camera = NodePath("../Player/GameCamera")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=39860144]
+position = Vector2(4500, 3000)
+script = ExtResource("2_0xm2m")
+tex_idle = ExtResource("3_5vw27")
+tex_walk = ExtResource("4_kek77")
+tex_shoot = ExtResource("5_4c57u")
+tex_reload = ExtResource("6_efxa6")
+tex_hit = ExtResource("7_dg77c")
+tex_death = ExtResource("8_ycdy4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=779592355]
+
+[node name="GameCamera" type="Camera2D" parent="Player" unique_id=1861958341]
